@@ -1,0 +1,204 @@
+@extends('layouts.app')
+@section('judul', 'Terjemah - '.config('app.name'))
+
+@section('isi')
+<div class="kepala">
+    <div>
+        <h1 id="judulHalaman" style="font-size:30px">Penerjemah Indonesia – Banjar</h1>
+        <p id="petunjuk">Ketik kalimat berbahasa Indonesia, lalu lihat padanannya dalam bahasa Banjar.</p>
+    </div>
+    <x-pil-level :user="auth()->user()" />
+</div>
+
+<div class="penerjemah">
+    <div class="kartu penerjemah-utama">
+        <div class="motif"></div>
+        <div class="baris-atas">
+            <span class="alis">Terjemahkan kalimat</span>
+            <div class="dialek">
+                Dialek
+                <div class="segmen" id="dialek">
+                    <button type="button" data-dialek="kuala" class="aktif">Banjar Kuala</button>
+                    <button type="button" data-dialek="hulu">Banjar Hulu</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-baris">
+            <div class="panel">
+                <span class="panel-label" id="labelAsal">Bahasa Indonesia</span>
+                <textarea id="masukan" maxlength="500" placeholder="Ketik di sini..."></textarea>
+                <div class="panel-kaki">
+                    <span id="hitung">0 / 500</span>
+                    <button type="button" class="tombol kecil samar" id="hapus">Hapus</button>
+                </div>
+            </div>
+
+            <button type="button" class="tukar" id="tukar" title="Tukar bahasa">↔</button>
+
+            <div class="panel banjar">
+                <span class="panel-label" id="labelTujuan">Bahasa Banjar</span>
+                <div class="keluaran" id="keluaran"></div>
+                <div class="panel-kaki">
+                    <span>Hasil terjemahan</span>
+                    <div class="aksi">
+                        <button type="button" class="tombol kecil" id="dengarkan">Dengarkan</button>
+                        <button type="button" class="tombol kecil samar" id="salin">Salin</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="catatan-baris">
+            <span>Hasil terjemahan hanyalah bantuan. Kosakata bisa berbeda antar dialek.</span>
+            <button type="button" class="tombol" id="terjemahkan">Terjemahkan</button>
+        </div>
+
+        <hr class="garis-pisah">
+        <h3>Arti per kata</h3>
+        <div class="chip-daftar" id="chip">Belum ada terjemahan.</div>
+    </div>
+
+    <div class="kolom-kanan">
+        @include('partials.kata-hari-ini', ['ringkas' => true])
+
+        <div class="kartu">
+            <div class="kartu-judul"><h2 style="font-size:15px">Riwayat terjemahan</h2></div>
+            <div class="riwayat" id="riwayat">
+                @foreach ($riwayat as $r)
+                    <div class="riwayat-item">
+                        <span class="riwayat-ikon">→</span>
+                        <div class="riwayat-teks"><small>{{ $r->teks_asal }}</small><b>{{ $r->teks_hasil }}</b></div>
+                        <span class="xp kecil">+{{ $r->xp() }} XP</span>
+                    </div>
+                @endforeach
+                <p class="kosong" id="riwayatKosong" @if ($riwayat->isNotEmpty()) hidden @endif style="padding:12px">Belum ada riwayat.</p>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
+
+@push('skrip')
+<script>
+    const $ = (id) => document.getElementById(id);
+    let arah = 'id-banjar';
+    let dialek = 'kuala';
+    const masukan = $('masukan'), keluaran = $('keluaran'), chip = $('chip');
+    const KOSONG = 'Belum ada terjemahan.';
+
+    const perbaruiHitung = () => ($('hitung').textContent = masukan.value.length + ' / 500');
+    masukan.addEventListener('input', perbaruiHitung);
+
+    document.querySelectorAll('#dialek button').forEach((tombol) => {
+        tombol.addEventListener('click', () => {
+            document.querySelectorAll('#dialek button').forEach((b) => b.classList.remove('aktif'));
+            tombol.classList.add('aktif');
+            dialek = tombol.dataset.dialek;
+            if (masukan.value.trim()) terjemahkan();
+        });
+    });
+
+    $('tukar').addEventListener('click', () => {
+        const hasil = keluaran.textContent;
+        arah = arah === 'id-banjar' ? 'banjar-id' : 'id-banjar';
+        const keBanjar = arah === 'id-banjar';
+        $('labelAsal').textContent = keBanjar ? 'Bahasa Indonesia' : 'Bahasa Banjar';
+        $('labelTujuan').textContent = keBanjar ? 'Bahasa Banjar' : 'Bahasa Indonesia';
+        $('judulHalaman').textContent = keBanjar ? 'Penerjemah Indonesia – Banjar' : 'Penerjemah Banjar – Indonesia';
+        $('petunjuk').textContent = keBanjar
+            ? 'Ketik kalimat berbahasa Indonesia, lalu lihat padanannya dalam bahasa Banjar.'
+            : 'Ketik kalimat berbahasa Banjar, lalu lihat artinya dalam bahasa Indonesia.';
+        masukan.value = hasil;
+        keluaran.textContent = '';
+        chip.textContent = KOSONG;
+        perbaruiHitung();
+        if (hasil.trim()) terjemahkan();
+    });
+
+    $('hapus').addEventListener('click', () => {
+        masukan.value = '';
+        keluaran.textContent = '';
+        chip.textContent = KOSONG;
+        perbaruiHitung();
+        masukan.focus();
+    });
+
+    // Kata yang berubah dari kamus diberi warna emas
+    function tampilkanHasil(hasil, kata) {
+        const beda = new Set(kata.filter((k) => k.arti.toLowerCase() !== k.asal.toLowerCase())
+            .flatMap((k) => k.arti.toLowerCase().split(/\s+/)));
+        keluaran.replaceChildren();
+        hasil.split(/([\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*)/u).forEach((bagian, i) => {
+            if (i % 2 && beda.has(bagian.toLowerCase())) {
+                const s = document.createElement('span');
+                s.className = 'beda';
+                s.textContent = bagian;
+                keluaran.append(s);
+            } else {
+                keluaran.append(bagian);
+            }
+        });
+    }
+
+    function tambahRiwayat(asal, hasil) {
+        $('riwayatKosong').hidden = true;
+        const item = document.createElement('div');
+        item.className = 'riwayat-item';
+        item.innerHTML = '<span class="riwayat-ikon">→</span><div class="riwayat-teks"><small></small><b></b></div><span class="xp kecil">+5 XP</span>';
+        item.querySelector('small').textContent = asal;
+        item.querySelector('b').textContent = hasil;
+        $('riwayat').prepend(item);
+        [...$('riwayat').querySelectorAll('.riwayat-item')].slice(3).forEach((x) => x.remove());
+    }
+
+    async function terjemahkan() {
+        const teks = masukan.value.trim();
+        if (!teks) { masukan.focus(); return; }
+
+        const tombol = $('terjemahkan');
+        tombol.disabled = true;
+        tombol.textContent = 'Memproses...';
+
+        try {
+            const data = await Ulun.kirim(@js(route('terjemah.proses')), { teks, arah, dialek });
+            tampilkanHasil(data.hasil, data.kata);
+
+            chip.replaceChildren();
+            if (!data.kata.length) chip.textContent = 'Tidak ada kata yang cocok di kamus.';
+            data.kata.forEach((k) => {
+                const el = document.createElement('div');
+                el.className = 'chip-kata' + (k.arti.toLowerCase() !== k.asal.toLowerCase() ? ' beda' : '');
+                const kecil = document.createElement('small');
+                kecil.textContent = k.asal;
+                const tebal = document.createElement('b');
+                tebal.textContent = k.arti;
+                el.append(kecil, tebal);
+                chip.appendChild(el);
+            });
+            tambahRiwayat(teks, data.hasil);
+        } catch (e) {
+            keluaran.textContent = 'Terjadi kesalahan. Coba lagi.';
+        } finally {
+            tombol.disabled = false;
+            tombol.textContent = 'Terjemahkan';
+        }
+    }
+
+    $('terjemahkan').addEventListener('click', terjemahkan);
+    masukan.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) terjemahkan();
+    });
+
+    $('salin').addEventListener('click', async () => {
+        if (!keluaran.textContent) return;
+        await navigator.clipboard.writeText(keluaran.textContent);
+        $('salin').textContent = 'Tersalin';
+        setTimeout(() => ($('salin').textContent = 'Salin'), 1500);
+    });
+
+    $('dengarkan').addEventListener('click', () => {
+        if (keluaran.textContent) Ulun.dengarkan(keluaran.textContent);
+    });
+</script>
+@endpush

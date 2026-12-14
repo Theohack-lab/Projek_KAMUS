@@ -23,7 +23,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="csrf-token" content="<?php echo e(csrf_token()); ?>">
     <meta name="url-tandai" content="<?php echo e(route('belajar.tandai')); ?>">
     <title><?php echo $__env->yieldContent('judul', config('app.name')); ?></title>

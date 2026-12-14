@@ -21,7 +21,7 @@
     --salah: #b3261e;
     --salah-muda: #ff7a7a;
     /* Ekspor "Background Sasirangan" dari Figma ke public/images/sasirangan.png; bila belum ada, dipakai sasirangan.svg */
-    --sasirangan: url("../images/sasirangan_banjar.png");
+    --sasirangan: url("../images/latar-sasirangan.png");
     /* Ekspor "Ilustrasi Pasar Terapung" ke public/images/pasar-terapung.png */
     --jukung: url("../images/pasar-terapung.png");
 }
@@ -57,19 +57,23 @@ body::after {
     position: fixed;
     inset: 0;
     z-index: -1;
+
     background: linear-gradient(
         90deg,
-        rgba(20, 6, 10, 0.97) 0%,
-        rgba(20, 6, 10, 0.85) 45%,
-        rgba(20, 6, 10, 0.55) 100%
+        rgba(17, 5, 10, 0.96) 0%,
+        rgba(35, 9, 18, 0.9) 28%,
+        rgba(57, 14, 29, 0.76) 58%,
+        rgba(76, 22, 38, 0.58) 82%,
+        rgba(88, 29, 44, 0.43) 100%
     );
 }
 body.masuk-latar::after {
     background: linear-gradient(
         90deg,
-        rgba(20, 6, 10, 0.98) 0%,
-        rgba(20, 6, 10, 0.9) 45%,
-        rgba(20, 6, 10, 0.65) 100%
+        rgba(14, 4, 9, 0.98) 0%,
+        rgba(29, 7, 15, 0.94) 30%,
+        rgba(48, 11, 24, 0.84) 60%,
+        rgba(68, 17, 33, 0.7) 100%
     );
 }
 a {

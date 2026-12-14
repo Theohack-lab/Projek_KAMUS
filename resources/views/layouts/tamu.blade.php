@@ -12,7 +12,7 @@
     <main class="masuk">
         <section class="masuk-kiri">
             <div class="masuk-merek">
-                <span class="logo"></span>
+                <img class="logo" src="{{ asset('images/logo.png') }}" alt="Logo {{ config('app.name') }}" style="background: none; object-fit: cover;">
                 <div><b>{{ config('app.name') }}</b><small>Kamus &amp; belajar bahasa Banjar</small></div>
             </div>
             <h2 class="judul-besar">Belajar bahasa Banjar, <span>satu kata</span> setiap hari.</h2>

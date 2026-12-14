@@ -1828,6 +1828,8 @@ svg {
     background: none;
     border: 0;
 }
+
+/* ---------- Input Masuk / Daftar ---------- */
 .isian {
     display: flex;
     align-items: center;
@@ -1835,13 +1837,26 @@ svg {
     height: 48px;
     padding: 0 14px;
     border-radius: 12px;
-    background: rgba(122, 16, 41, 0.06);
-    border: 1px solid rgba(122, 16, 41, 0.16);
+
+    /* Warna putih bersih */
+    background: #ffffff;
+    border: 1px solid #ffffff;
+
+    box-shadow: none;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
 }
+
+/* Saat input dipilih */
 .isian:focus-within {
-    border-color: var(--marun);
-    box-shadow: 0 0 0 3px rgba(158, 27, 63, 0.15);
+    background: #ffffff;
+    border-color: #ffffff;
+    box-shadow: none;
+    outline: none;
 }
+
+/* Ikon di sebelah kiri */
 .isian::before {
     content: "";
     width: 16px;
@@ -1850,21 +1865,39 @@ svg {
     border-radius: 5px;
     flex-shrink: 0;
 }
+
+/* Kolom teks */
 .isian input {
     flex: 1;
     min-width: 0;
     height: 100%;
     border: 0;
-    outline: 0;
+    outline: none;
     background: transparent;
+    box-shadow: none;
     font-size: 14px;
+    color: var(--tinta);
 }
+
+/* Placeholder */
 .isian input::placeholder {
     color: var(--redup);
 }
+
+/* Input disabled */
 .isian input:disabled {
     color: var(--redup);
 }
+
+/* Hilangkan warna bawaan autofill browser */
+.isian input:-webkit-autofill,
+.isian input:-webkit-autofill:hover,
+.isian input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+    -webkit-text-fill-color: var(--tinta);
+    caret-color: var(--tinta);
+}
+
 .ingat {
     display: flex;
     align-items: center;

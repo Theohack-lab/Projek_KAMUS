@@ -21,7 +21,7 @@
     --salah: #b3261e;
     --salah-muda: #ff7a7a;
     /* Ekspor "Background Sasirangan" dari Figma ke public/images/sasirangan.png; bila belum ada, dipakai sasirangan.svg */
-    --sasirangan: url("../images/latar-sasirangan.png");
+    --sasirangan: url("../images/SasiranganMerah.png");
     /* Ekspor "Ilustrasi Pasar Terapung" ke public/images/pasar-terapung.png */
     --jukung: url("../images/pasar-terapung.png");
 }

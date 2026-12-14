@@ -3072,3 +3072,46 @@ a.pil-stat:hover {
         display: none;
     }
 }
+
+/* ---------- Panel statistik di kepala halaman ---------- */
+.kepala-aksi[data-kopi-awal] {
+    gap: 16px;
+    padding: 8px 10px 8px 18px;
+    border-radius: 20px;
+    background: var(--krem);
+    border: 1px solid var(--bingkai);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+.kepala-aksi .pil-stat.kopi {
+    color: #6b3a1f;
+}
+.kepala-aksi .pil-stat.api {
+    color: #c25400;
+}
+.kepala-aksi .pil-stat.api.mati {
+    color: var(--redup);
+}
+.kepala-aksi .pil-stat.koin {
+    color: #8a5a00;
+}
+.kepala-aksi .pil-stat small {
+    color: var(--redup);
+}
+.kepala-aksi .pil-level {
+    background: var(--marun);
+    border-color: var(--marun);
+}
+.kepala-aksi .pil-level b {
+    color: #ffd98a;
+}
+.kepala-aksi .pil-level span,
+.kepala-aksi .pil-level small {
+    color: #fff7ec;
+}
+.kepala-aksi .pil-ramuan {
+    background: #fbe3e8;
+    color: var(--marun);
+}
+.kepala-aksi .pil-ramuan small {
+    color: var(--emas-tua);
+}

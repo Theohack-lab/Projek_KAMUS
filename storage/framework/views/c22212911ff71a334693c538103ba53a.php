@@ -47,9 +47,6 @@ unset($__errorArgs, $__bag); ?>
     <button class="tombol besar penuh" type="submit">Masuk <span>→</span></button>
 </form>
 
-<div class="pemisah">atau</div>
-<div class="tombol-google" aria-disabled="true" title="Segera hadir"><i>G</i> Masuk dengan Google</div>
-
 <p class="bawah-kartu">Belum punya akun? <a href="<?php echo e(route('daftar')); ?>">Daftar sekarang</a></p>
 <p class="syarat">Dengan masuk ke <?php echo e(config('app.name')); ?>, kamu menyetujui Ketentuan dan Kebijakan Privasi kami.</p>
 <?php $__env->stopSection(); ?>

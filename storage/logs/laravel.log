@@ -127,3 +127,32 @@
 #41 C:/xampp_new/htdocs/Projek_KAMUS/artisan(16): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
 #42 {main}
 "} 
+[2026-12-15 09:17:26] local.ERROR: Command "view:clear." is not defined.
+
+Did you mean one of these?
+    cache:clear
+    config:clear
+    event:clear
+    optimize:clear
+    queue:clear
+    route:clear
+    view:cache
+    view:clear {"exception":"[object] (Symfony\\Component\\Console\\Exception\\CommandNotFoundException(code: 0): Command \"view:clear.\" is not defined.
+
+Did you mean one of these?
+    cache:clear
+    config:clear
+    event:clear
+    optimize:clear
+    queue:clear
+    route:clear
+    view:cache
+    view:clear at C:/xampp/htdocs/Projek_KAMUS/vendor/symfony/console/Application.php:831)
+[stacktrace]
+#0 C:/xampp/htdocs/Projek_KAMUS/vendor/symfony/console/Application.php(332): Symfony/Component/Console/Application->find('view:clear.')
+#1 C:/xampp/htdocs/Projek_KAMUS/vendor/symfony/console/Application.php(228): Symfony/Component/Console/Application->doRun(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#2 C:/xampp/htdocs/Projek_KAMUS/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php(209): Symfony/Component/Console/Application->run(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#3 C:/xampp/htdocs/Projek_KAMUS/vendor/laravel/framework/src/Illuminate/Foundation/Application.php(1243): Illuminate/Foundation/Console/Kernel->handle(Object(Symfony/Component/Console/Input/ArgvInput), Object(Symfony/Component/Console/Output/ConsoleOutput))
+#4 C:/xampp/htdocs/Projek_KAMUS/artisan(16): Illuminate/Foundation/Application->handleCommand(Object(Symfony/Component/Console/Input/ArgvInput))
+#5 {main}
+"} 

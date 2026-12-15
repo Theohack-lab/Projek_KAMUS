@@ -75,7 +75,7 @@
     <div class="lencana-daftar">
         @foreach ($lencana as $l)
             <div @class(['lencana', 'terbuka' => $l['terbuka']]) title="{{ $l['syarat'] }}">
-                <span class="medali"><x-ikon nama="medali" /></span>
+                <span class="medali"><x-ikon :nama="$l['ikon'] ?? 'medali'" /></span>
                 <b>{{ $l['nama'] }}</b>
                 <small>{{ $l['terbuka'] ? 'Terbuka' : 'Terkunci' }}</small>
             </div>

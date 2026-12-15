@@ -234,12 +234,12 @@ class User extends Authenticatable
         $jumlahKuis = $this->quizResults()->count();
 
         return [
-            ['nama' => 'Sarigading', 'syarat' => 'Hafalkan 1 kata', 'terbuka' => $ringkas['dipelajari'] >= 1],
-            ['nama' => 'Bayam Raja', 'syarat' => 'Selesaikan 1 kuis', 'terbuka' => $jumlahKuis >= 1],
-            ['nama' => 'Kambang Kacang', 'syarat' => 'Terjemahkan 10 kalimat', 'terbuka' => $ringkas['terjemahan'] >= 10],
-            ['nama' => 'Naga Balimbur', 'syarat' => 'Hafalkan 50 kata', 'terbuka' => $ringkas['dipelajari'] >= 50],
-            ['nama' => 'Bintang Bahambur', 'syarat' => 'Rata-rata kuis 90% (minimal 3 kuis)', 'terbuka' => $jumlahKuis >= 3 && $ringkas['rataKuis'] >= 90],
-            ['nama' => 'Hiris Gagatas', 'syarat' => 'Belajar 7 hari berturut-turut', 'terbuka' => $this->hariBeruntun() >= 7],
+            ['nama' => 'Sarigading', 'ikon' => 'motif-sarigading', 'syarat' => 'Hafalkan 1 kata', 'terbuka' => $ringkas['dipelajari'] >= 1],
+            ['nama' => 'Bayam Raja', 'ikon' => 'motif-bayam-raja', 'syarat' => 'Selesaikan 1 kuis', 'terbuka' => $jumlahKuis >= 1],
+            ['nama' => 'Kambang Kacang', 'ikon' => 'motif-kambang-kacang', 'syarat' => 'Terjemahkan 10 kalimat', 'terbuka' => $ringkas['terjemahan'] >= 10],
+            ['nama' => 'Naga Balimbur', 'ikon' => 'motif-naga-balimbur', 'syarat' => 'Hafalkan 50 kata', 'terbuka' => $ringkas['dipelajari'] >= 50],
+            ['nama' => 'Bintang Bahambur', 'ikon' => 'motif-bintang-bahambur', 'syarat' => 'Rata-rata kuis 90% (minimal 3 kuis)', 'terbuka' => $jumlahKuis >= 3 && $ringkas['rataKuis'] >= 90],
+            ['nama' => 'Hiris Gagatas', 'ikon' => 'motif-hiris-gagatas', 'syarat' => 'Belajar 7 hari berturut-turut', 'terbuka' => $this->hariBeruntun() >= 7],
         ];
     }
 }

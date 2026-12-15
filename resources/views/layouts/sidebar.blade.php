@@ -15,7 +15,7 @@
         ['kamus', 'Kamus', 'kamus', 'kamus'],
         ['terjemah', 'Terjemah', 'terjemah', 'terjemah'],
         ['kartu', 'Belajar', 'belajar', 'belajar*'],
-        ['peringkat', 'Peringkat', null, null],
+        ['peringkat', 'Peringkat', 'peringkat', 'peringkat'],
         ['misi', 'Misi', 'misi', 'misi'],
         ['toko', 'Toko', 'toko', 'toko'],
         ['lainnya', 'Lainnya', null, null],

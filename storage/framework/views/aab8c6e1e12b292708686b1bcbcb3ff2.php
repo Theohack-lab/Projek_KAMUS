@@ -128,7 +128,7 @@ unset($__defined_vars, $__key, $__value); ?>
     </div>
 </div>
 
-<?php if (! $__env->hasRenderedOnce('369f8574-d517-45e7-b007-147f583db9be')): $__env->markAsRenderedOnce('369f8574-d517-45e7-b007-147f583db9be'); ?>
+<?php if (! $__env->hasRenderedOnce('5dfa655c-e703-4d43-b65f-7d16aba0b33d')): $__env->markAsRenderedOnce('5dfa655c-e703-4d43-b65f-7d16aba0b33d'); ?>
 <script>
     // Kopi & ramuan: hitung mundur langsung di layar (angka asli tetap dihitung server)
     window.Kopi = (() => {
@@ -165,4 +165,4 @@ unset($__defined_vars, $__key, $__value); ?>
         return { ambil: () => st, set: (baru) => { Object.assign(st, baru); gambar(); } };
     })();
 </script>
-<?php endif; ?><?php /**PATH C:\xampp\htdocs\Projek_KAMUS\resources\views/components/pil-level.blade.php ENDPATH**/ ?>
+<?php endif; ?><?php /**PATH C:\xampp_new\htdocs\Projek_KAMUS\resources\views/components/pil-level.blade.php ENDPATH**/ ?>

@@ -14,7 +14,7 @@
         ['rumah', 'Belajar', 'dashboard', ['dashboard', 'level']],
         ['kamus', 'Kamus', 'kamus', 'kamus'],
         ['terjemah', 'Terjemah', 'terjemah', 'terjemah'],
-        ['peringkat', 'Peringkat', null, null],
+        ['peringkat', 'Peringkat', 'peringkat', 'peringkat'],
         ['misi', 'Misi', 'misi', 'misi'],
         ['toko', 'Toko', 'toko', 'toko'],
     ];
@@ -91,4 +91,4 @@
 <?php echo $__env->yieldPushContent('skrip'); ?>
 </body>
 </html>
-<?php /**PATH C:\xampp\htdocs\Projek_KAMUS\resources\views/layouts/app.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\xampp_new\htdocs\Projek_KAMUS\resources\views/layouts/app.blade.php ENDPATH**/ ?>

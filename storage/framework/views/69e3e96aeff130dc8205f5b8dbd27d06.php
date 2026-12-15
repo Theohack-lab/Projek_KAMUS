@@ -27,4 +27,4 @@
         <p class="kosong">Belum ada kata. Jalankan <code>php artisan db:seed</code>.</p>
     <?php endif; ?>
 </div>
-<?php /**PATH C:\xampp\htdocs\Projek_KAMUS\resources\views/partials/kata-hari-ini.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\xampp_new\htdocs\Projek_KAMUS\resources\views/partials/kata-hari-ini.blade.php ENDPATH**/ ?>

@@ -3115,3 +3115,84 @@ a.pil-stat:hover {
 .kepala-aksi .pil-ramuan small {
     color: var(--emas-tua);
 }
+
+/* ---------- Peringkat / Liga ---------- */
+.liga-tata { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+.liga-papan { padding: 28px 28px 20px; }
+
+.liga-rak { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 4px 0 22px; }
+.liga-sel { display: grid; place-items: center; }
+.liga-sel .liga-lencana { width: 46px; height: 53px; filter: drop-shadow(0 3px 3px rgba(60, 20, 10, .2)); }
+.liga-sel.kunci .liga-lencana { filter: none; opacity: .85; }
+.liga-sel.sekarang .liga-lencana { width: 96px; height: 110px; filter: drop-shadow(0 8px 8px rgba(60, 20, 10, .3)); animation: liga-apung 3.2s ease-in-out infinite; }
+@keyframes liga-apung { 50% { transform: translateY(-4px); } }
+
+.liga-judul { text-align: center; padding-bottom: 20px; border-bottom: 2px solid var(--garis); }
+.liga-judul h2 { font-size: 30px; font-weight: 800; color: var(--tinta); }
+.liga-judul p { margin: 6px auto 12px; max-width: 460px; font-size: 14px; line-height: 1.5; color: var(--redup); }
+.liga-judul p b { color: var(--marun); }
+.liga-waktu { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; background: var(--krem-tua); font-size: 13px; font-weight: 700; color: var(--emas-tua); }
+
+.liga-daftar { list-style: none; display: flex; flex-direction: column; margin-top: 8px; }
+.liga-baris { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-top: 1px solid transparent; }
+.liga-baris + .liga-baris { border-top-color: var(--garis); }
+.liga-baris.saya { border-radius: 14px; background: linear-gradient(#fbe3a6, #f6d17c); border-color: transparent; box-shadow: inset 0 0 0 2px var(--emas-garis); }
+.liga-baris.saya + .liga-baris, .liga-baris.saya { border-top-color: transparent; }
+.liga-pos { width: 32px; display: grid; place-items: center; font-size: 17px; font-weight: 800; color: var(--redup); }
+.liga-baris .avatar { width: 44px; height: 44px; font-size: 15px; color: #fff; border: 2px solid rgba(255, 255, 255, .7); background: var(--marun); }
+.avatar.warna-0 { background: #9e1b3f; }
+.avatar.warna-1 { background: #c9772b; }
+.avatar.warna-2 { background: #2f7d6d; }
+.avatar.warna-3 { background: #5b4aa8; }
+.avatar.warna-4 { background: #b8493a; }
+.avatar.warna-5 { background: #3a6ea5; }
+.liga-nama { flex: 1; min-width: 0; font-size: 16px; font-weight: 700; color: var(--tinta); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.liga-nama em { margin-left: 8px; padding: 2px 8px; border-radius: 6px; background: var(--marun); color: #fff7ec; font-style: normal; font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; vertical-align: 2px; }
+.liga-xp { font-size: 16px; font-weight: 800; color: var(--tinta-2); white-space: nowrap; }
+.liga-xp small { font-size: 12px; font-weight: 700; color: var(--redup-2); }
+
+.liga-sekat { display: flex; align-items: center; gap: 12px; margin: 6px 0; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.liga-sekat::before, .liga-sekat::after { content: ''; flex: 1; height: 2px; border-radius: 2px; background: currentColor; opacity: .35; }
+.liga-sekat.naik { color: var(--benar); }
+.liga-sekat.turun { color: var(--salah); }
+
+.liga-sepi { display: grid; gap: 4px; margin-top: 14px; padding: 16px 18px; border-radius: 14px; background: var(--krem-tua); font-size: 14px; color: var(--redup); line-height: 1.5; }
+.liga-sepi b { color: var(--tinta); }
+
+.liga-sisi { display: flex; flex-direction: column; gap: 20px; }
+.liga-kartu { padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+.liga-kartu h3 { font-size: 17px; font-weight: 700; }
+.liga-kartu-kepala { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.liga-cip { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+.liga-cip.aman { background: #d5efdd; color: var(--benar); }
+.liga-cip.bahaya { background: #f8d9d6; color: var(--salah); }
+.liga-target { display: grid; gap: 6px; }
+.liga-target > div:first-child { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+.liga-target > div:first-child span { color: var(--redup); font-weight: 600; }
+.liga-target .misi-trek { height: 12px; }
+.liga-target small, .liga-catatan { font-size: 13px; line-height: 1.45; color: var(--redup); }
+
+.liga-lalu { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 14px; background: var(--krem-tua); }
+.liga-lalu .liga-lencana { width: 40px; height: 46px; }
+.liga-lalu div { display: grid; gap: 2px; font-size: 13px; color: var(--redup); }
+.liga-lalu b { font-size: 15px; }
+.liga-lalu.naik b { color: var(--benar); }
+.liga-lalu.turun b { color: var(--salah); }
+.liga-lalu.tetap b { color: var(--emas-tua); }
+
+.liga-semua { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.liga-semua li { display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 12px; padding: 6px 10px; border-radius: 10px; font-size: 14px; font-weight: 700; }
+.liga-semua li.sekarang { background: var(--krem-emas); box-shadow: inset 0 0 0 2px var(--emas-garis); }
+.liga-semua .liga-lencana { width: 26px; height: 30px; }
+.liga-semua small { font-size: 12px; font-weight: 600; color: var(--redup-2); }
+
+@media (max-width: 1180px) {
+  .liga-tata { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .liga-papan { padding: 20px 14px 14px; }
+  .liga-rak { gap: 6px; }
+  .liga-sel .liga-lencana { width: 32px; height: 37px; }
+  .liga-sel.sekarang .liga-lencana { width: 68px; height: 78px; }
+  .liga-baris { gap: 10px; padding: 10px 6px; }
+}

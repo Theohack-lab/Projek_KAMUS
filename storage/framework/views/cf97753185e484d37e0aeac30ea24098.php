@@ -108,4 +108,4 @@
             <button type="button" class="tombol besar" data-tutup>Ambil</button>
         </div>
     </div>
-</template><?php /**PATH C:\xampp\htdocs\Projek_KAMUS\resources\views/partials/misi-daftar.blade.php ENDPATH**/ ?>
+</template><?php /**PATH C:\xampp_new\htdocs\Projek_KAMUS\resources\views/partials/misi-daftar.blade.php ENDPATH**/ ?>

@@ -10,6 +10,7 @@ use App\Http\Controllers\TerjemahController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MisiController;
 use App\Http\Controllers\TokoController;
+use App\Http\Controllers\LigaController;
 
 Route::redirect('/', '/dashboard');
 
@@ -34,6 +35,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/level/{bagian}/{level}', [LevelController::class, 'tampil'])->whereNumber('level')->name('level');
     Route::post('/level/{bagian}/{level}', [LevelController::class, 'selesai'])->whereNumber('level')->name('level.selesai');
+
+    Route::get('/peringkat', [LigaController::class, 'index'])->name('peringkat');
 
     Route::get('/misi', [MisiController::class, 'index'])->name('misi');
     Route::post('/misi/{kode}/klaim', [MisiController::class, 'klaim'])->name('misi.klaim');

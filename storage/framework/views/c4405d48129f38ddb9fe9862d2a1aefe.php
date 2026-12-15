@@ -75,4 +75,4 @@ unset($__defined_vars, $__key, $__value); ?>
     <?php case ('ramuan'): ?>
         <svg <?php echo e($attributes->merge(['viewBox' => '0 0 32 32', 'aria-hidden' => 'true'])); ?>><path d="M12 5h8v6.5l5.6 11.2A5 5 0 0 1 21.1 30H10.9a5 5 0 0 1-4.5-7.3L12 11.5z" fill="#fbf3e6" stroke="#9e1b3f" stroke-width="2" stroke-linejoin="round"/><path d="M8 20h16l1.6 3.2A3.3 3.3 0 0 1 22.6 28H9.4a3.3 3.3 0 0 1-3-4.8z" fill="#e8879c"/><rect x="11" y="2" width="10" height="4.5" rx="1.8" fill="#edb458"/><circle cx="13.5" cy="24" r="1.4" fill="#fff7ec"/><circle cx="19" cy="22.5" r="1" fill="#fff7ec"/></svg>
         <?php break; ?>
-<?php endswitch; ?><?php /**PATH C:\xampp\htdocs\Projek_KAMUS\resources\views/components/gim.blade.php ENDPATH**/ ?>
+<?php endswitch; ?><?php /**PATH C:\xampp_new\htdocs\Projek_KAMUS\resources\views/components/gim.blade.php ENDPATH**/ ?>

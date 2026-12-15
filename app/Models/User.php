@@ -73,6 +73,12 @@ class User extends Authenticatable
             ->implode('');
     }
 
+    /** URL foto profil, null kalau belum upload. */
+    public function urlFoto(): ?string
+    {
+        return $this->foto ? asset('foto-profil/'.$this->foto) : null;
+    }
+
     public function namaDepan(): string
     {
         return preg_split('/\s+/', trim($this->name))[0] ?? $this->name;

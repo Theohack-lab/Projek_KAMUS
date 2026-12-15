@@ -75,7 +75,7 @@
         </div>
 
         <a class="pengguna" href="<?php echo e(route('profil')); ?>" title="Profil saya">
-            <span class="avatar"><?php echo e($pengguna->inisial()); ?></span>
+            <span class="avatar <?php echo e($pengguna->foto ? 'ada-foto' : ''); ?>"><?php if($pengguna->foto): ?><img src="<?php echo e($pengguna->urlFoto()); ?>" alt=""><?php else: ?><?php echo e($pengguna->inisial()); ?><?php endif; ?></span>
             <span class="pengguna-teks">
                 <b><?php echo e($pengguna->name); ?></b>
                 <small>Lv <?php echo e($pengguna->level()); ?> · <?php echo e($pengguna->namaLevel()); ?></small>

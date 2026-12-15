@@ -20,7 +20,9 @@
 
 <div class="kartu profil-kartu">
     <div class="motif"></div>
-    <div class="avatar-besar">{{ $user->inisial() }}</div>
+    <div class="avatar-besar {{ $user->foto ? 'ada-foto' : '' }}">
+        @if ($user->foto)<img src="{{ $user->urlFoto() }}" alt="Foto profil {{ $user->name }}">@else{{ $user->inisial() }}@endif
+    </div>
     <div class="profil-info">
         <h2>{{ $user->name }}</h2>
         <div class="chips">

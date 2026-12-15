@@ -12,10 +12,15 @@ return [
     'max' => [
         'string' => ':attribute maksimal :max karakter.',
         'numeric' => ':attribute maksimal :max.',
+        'file' => ':attribute maksimal :max KB.',
     ],
     'in' => ':attribute tidak valid.',
     'string' => ':attribute harus berupa teks.',
     'integer' => ':attribute harus berupa angka.',
+
+    'image' => ':attribute harus berupa gambar.',
+    'mimes' => ':attribute harus berformat :values.',
+    'uploaded' => ':attribute gagal diunggah. Pastikan ukurannya tidak lebih dari 2 MB.',
 
     'attributes' => [
         'name' => 'Nama lengkap',
@@ -23,5 +28,6 @@ return [
         'password' => 'Kata sandi',
         'phone' => 'Nomor telepon',
         'teks' => 'Teks',
+        'foto' => 'Foto profil',
     ],
 ];

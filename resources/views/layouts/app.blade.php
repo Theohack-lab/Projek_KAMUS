@@ -75,7 +75,7 @@
         </div>
 
         <a class="pengguna" href="{{ route('profil') }}" title="Profil saya">
-            <span class="avatar">{{ $pengguna->inisial() }}</span>
+            <span class="avatar {{ $pengguna->foto ? 'ada-foto' : '' }}">@if ($pengguna->foto)<img src="{{ $pengguna->urlFoto() }}" alt="">@else{{ $pengguna->inisial() }}@endif</span>
             <span class="pengguna-teks">
                 <b>{{ $pengguna->name }}</b>
                 <small>Lv {{ $pengguna->level() }} · {{ $pengguna->namaLevel() }}</small>

@@ -19,7 +19,9 @@
 
 <div class="kartu profil-kartu">
     <div class="motif"></div>
-    <div class="avatar-besar"><?php echo e($user->inisial()); ?></div>
+    <div class="avatar-besar <?php echo e($user->foto ? 'ada-foto' : ''); ?>">
+        <?php if($user->foto): ?><img src="<?php echo e($user->urlFoto()); ?>" alt="Foto profil <?php echo e($user->name); ?>"><?php else: ?><?php echo e($user->inisial()); ?><?php endif; ?>
+    </div>
     <div class="profil-info">
         <h2><?php echo e($user->name); ?></h2>
         <div class="chips">

@@ -30,6 +30,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/ulun.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/animasi.css') }}">
     <link rel="icon" href="{{ asset('images/logo.png') }}">
 
     <style>
@@ -88,6 +89,7 @@
 </div>
 
 <script src="{{ asset('js/ulun.js') }}"></script>
+<script src="{{ asset('js/animasi.js') }}"></script>
 @stack('skrip')
 </body>
 </html>

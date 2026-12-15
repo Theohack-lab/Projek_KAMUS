@@ -35,12 +35,17 @@
     const LULUS = @js($nilaiLulus);
     const URL_SIMPAN = @js(route('level.selesai', ['bagian' => $slug, 'level' => $level]));
     const URL_JALUR = @js(route('dashboard'));
-    const MASKOT = @js(asset('images/maskot'));
-    ['benar', 'salah', 'berpikir', 'selesai'].forEach((n) => (new Image().src = `${MASKOT}/bekantan_${n}.gif`)); // pramuat
     const URL_ULANG = @js(route('level', ['bagian' => $slug, 'level' => $level]).'?mulai=1');
     const IKON_BENAR = '<svg class="i-benar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
     const IKON_SALAH = '<svg class="i-salah" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
     let indeks = 0, skor = 0;
+    const MUSIK = new Audio(@js(asset('audio/kuis.mp3')));
+    MUSIK.loop = true;
+    MUSIK.volume = 0.35;
+
+    function putarMusik() { MUSIK.play().catch(() => {}); }
+    function hentikanMusik() { MUSIK.pause(); MUSIK.currentTime = 0; }
+    window.addEventListener('pagehide', hentikanMusik);
 
     document.getElementById('mulai').addEventListener('click', tampil);
     @if ($langsung) tampil(); @endif
@@ -56,6 +61,7 @@
     const rapikan = (t) => t.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
 
     function tampil() {
+        if (MUSIK.paused) putarMusik();
         const s = SOAL[indeks];
         area.innerHTML = '';
 
@@ -63,12 +69,6 @@
         progres.innerHTML = `
             <div class="progres-baris"><span>Soal ${indeks + 1} dari ${SOAL.length}</span><span class="skor">Skor <b>${skor}</b></span></div>
             <div class="trek gradasi"><span style="width:${((indeks + 1) / SOAL.length) * 100}%"></span></div>`;
-        // Bar bergerak dari posisi soal sebelumnya ke posisi sekarang
-        const bar = progres.querySelector('.trek span');
-        bar.style.width = `${(indeks / SOAL.length) * 100}%`;
-        requestAnimationFrame(() => requestAnimationFrame(() => {
-            bar.style.width = `${((indeks + 1) / SOAL.length) * 100}%`;
-        }));
 
         const kartu = el('div', 'kartu kuis-kartu');
         const tanya = el('div');
@@ -124,16 +124,11 @@
             setTimeout(() => input.focus(), 50);
         }
 
-        const maskot = el('img', 'maskot-kuis');
-        maskot.src = `${MASKOT}/bekantan_berpikir.gif`;
-        maskot.alt = '';
-        maskot.draggable = false;
-        kartu.append(maskot, tanya, isi, umpan, aksi);
+        kartu.append(tanya, isi, umpan, aksi);
         area.append(progres, kartu);
     }
 
     function nilai(benar, s, umpan, lanjut, progres) {
-        Ulun.reaksi(benar);
         if (benar) skor++;
         progres.querySelector('.skor b').textContent = skor;
 
@@ -152,13 +147,11 @@
         const lulus = skor >= LULUS;
         area.innerHTML = `
             <div class="kartu kuis-kartu"><div class="hasil">
-                <img class="maskot-kuis" src="${MASKOT}/bekantan_${lulus ? 'selesai' : 'salah'}.gif" alt="">
                 <h2>${lulus ? 'Level tuntas!' : 'Belum lulus'}</h2>
                 <div class="skor-besar">${skor}/${SOAL.length}</div>
                 <p>${lulus ? 'Bujur banar! Levelmu sekarang bertanda centang.' : `Butuh minimal ${LULUS} jawaban benar. Ayo coba lagi.`}</p>
                 <div class="kontrol" id="aksi-hasil"></div>
             </div></div>`;
-        if (lulus) Ulun.konfeti(60);
         const aksi = document.getElementById('aksi-hasil');
         const tombol = (teks, href, kelas) => { const a = el('a', 'tombol besar ' + kelas, teks); a.href = href; aksi.append(a); return a; };
 

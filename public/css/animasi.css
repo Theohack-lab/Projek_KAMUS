@@ -1,0 +1,149 @@
+/* ===== Tombol & pilihan: hover dan tekan ===== */
+.tombol,
+.opsi,
+.nav-item,
+.avatar {
+    transition:
+        translate 0.15s ease,
+        scale 0.15s ease,
+        box-shadow 0.15s ease,
+        background 0.15s;
+}
+@media (hover: hover) {
+    .tombol:hover:not(:disabled) {
+        translate: 0 -2px;
+    }
+    .opsi:hover:not(:disabled) {
+        translate: 0 -2px;
+    }
+    .nav-item:hover {
+        translate: 3px 0;
+    }
+}
+.tombol:active:not(:disabled),
+.opsi:active:not(:disabled) {
+    scale: 0.97;
+    translate: 0 1px;
+}
+
+/* ===== Elemen muncul bertahap saat halaman dibuka / di-scroll ===== */
+.muncul-awal {
+    opacity: 0;
+}
+.muncul-awal.tampak {
+    opacity: 1;
+    animation: naik-masuk 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 70ms);
+}
+@keyframes naik-masuk {
+    from {
+        opacity: 0;
+        translate: 0 18px;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+/* ===== Reaksi jawaban kuis ===== */
+.kuis-kartu.anim-benar,
+.opsi.benar {
+    animation: anim-pop 0.35s ease-out;
+}
+.kuis-kartu.anim-salah,
+.opsi.salah {
+    animation: anim-goyang 0.4s ease-in-out;
+}
+@keyframes anim-pop {
+    40% {
+        scale: 1.03;
+    }
+}
+@keyframes anim-goyang {
+    20% {
+        translate: -8px 0;
+    }
+    40% {
+        translate: 8px 0;
+    }
+    60% {
+        translate: -5px 0;
+    }
+    80% {
+        translate: 5px 0;
+    }
+}
+
+/* Bar progres bergerak halus */
+.trek > span {
+    transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ===== Maskot ===== */
+.maskot-kuis {
+    display: block;
+    width: 96px;
+    height: auto;
+    margin: 0 auto 8px;
+    user-select: none;
+    pointer-events: none;
+}
+img.maskot {
+    pointer-events: auto;
+    cursor: pointer;
+    transition: scale 0.2s ease;
+}
+img.maskot:hover {
+    scale: 1.08;
+}
+img.maskot:active {
+    scale: 0.95;
+}
+@media (max-width: 720px) {
+    .maskot-kuis {
+        width: 72px;
+    }
+}
+
+/* ===== Konfeti ===== */
+.konfeti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 200;
+}
+.konfeti i {
+    position: absolute;
+    top: -14px;
+    left: var(--x);
+    width: 9px;
+    height: 14px;
+    border-radius: 2px;
+    animation: konfeti-jatuh var(--d) ease-in forwards;
+}
+@keyframes konfeti-jatuh {
+    to {
+        transform: translate(var(--dx), 105vh) rotate(var(--r));
+    }
+}
+
+/* ===== Transisi antar halaman (Chrome/Edge/Safari baru; di peramban lain diabaikan) ===== */
+@view-transition {
+    navigation: auto;
+}
+.kartu.sisi {
+    view-transition-name: sidebar;
+} /* sidebar tetap diam saat pindah halaman */
+
+/* ===== Hormati pengguna yang mematikan animasi ===== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

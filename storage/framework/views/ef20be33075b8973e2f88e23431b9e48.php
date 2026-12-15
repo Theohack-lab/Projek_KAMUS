@@ -30,6 +30,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?php echo e(asset('css/ulun.css')); ?>">
+    <link rel="stylesheet" href="<?php echo e(asset('css/animasi.css')); ?>">
     <link rel="icon" href="<?php echo e(asset('images/logo.png')); ?>">
 
     <style>
@@ -88,6 +89,7 @@
 </div>
 
 <script src="<?php echo e(asset('js/ulun.js')); ?>"></script>
+<script src="<?php echo e(asset('js/animasi.js')); ?>"></script>
 <?php echo $__env->yieldPushContent('skrip'); ?>
 </body>
 </html>

@@ -1326,3 +1326,37 @@ body.ub-lebar .ub-sidebar {
 .sisi .nav-item.nonaktif .nav-nama {
     opacity: 0.65;
 }
+
+@media (max-width: 900px) {
+    .ub-shell {
+        padding: 12px 12px calc(84px + env(safe-area-inset-bottom));
+    }
+    .ub-sidebar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        top: auto;
+        z-index: 50;
+        flex-direction: row;
+        padding: 6px;
+        border-radius: 18px 18px 0 0;
+    }
+    .ub-brand,
+    .ub-label-menu,
+    .ub-gambar,
+    .ub-pengguna-teks {
+        display: none;
+    }
+    .ub-nav {
+        flex: 1;
+        flex-wrap: nowrap;
+        justify-content: space-around;
+    }
+    .ub-nav-item {
+        flex-direction: column;
+        gap: 2px;
+        padding: 6px 4px;
+        font-size: 9px;
+    }
+}
